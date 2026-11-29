@@ -4,7 +4,6 @@ Aplicação que responde perguntas sobre os **materiais de estudo** (resumos e s
 
 Trabalho de composição da 3ª nota da disciplina **Projeto de Banco de Dados**.
 
-**Vídeo demonstrativo:** _(cole aqui o link do vídeo)_
 
 ---
 

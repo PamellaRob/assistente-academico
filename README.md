@@ -117,7 +117,7 @@ cp .env.example .env
 
 Abra o arquivo `.env` e preencha `SUPABASE_URL`, `SUPABASE_KEY` (chave *secret*) e `GEMINI_API_KEY`.
 
-> O arquivo `.env` já está no `.gitignore`: **nunca** suba suas chaves para o GitHub.
+> O arquivo `.env` já está no `.gitignore`
 
 ### 4. Carregar os materiais no banco
 
@@ -182,17 +182,6 @@ curl.exe -X POST "URL_DO_WEBHOOK" -F "arquivo=@meu-slide.pdf" -F "materia=Estrut
 
 ---
 
-## Roteiro sugerido para o vídeo demonstrativo
-
-1. Apresentar o projeto e a ideia (30 s).
-2. Mostrar o banco no Supabase: tabela `trechos` com a coluna `embedding`.
-3. Rodar `go run ./cmd/ingest` e mostrar os materiais sendo carregados.
-4. (Bônus) Mostrar o fluxo do n8n e enviar um PDF.
-5. Abrir a página e fazer uma pergunta que existe nos materiais: mostrar a resposta **e os trechos recuperados com a similaridade**.
-6. Mostrar o terminal do servidor com as 4 etapas do RAG (embedding, busca, contexto, geração).
-7. Fazer uma pergunta **fora da base** e mostrar que o sistema avisa que não há informação suficiente.
-
----
 
 ## Ajustes opcionais
 
@@ -205,3 +194,9 @@ Para mudar estes valores, acrescente a linha correspondente ao seu arquivo `.env
 | `GEMINI_MODELO_GERACAO` | modelo que escreve a resposta | `gemini-3.5-flash-lite` |
 
 Se o assistente estiver recusando perguntas que deveria responder, diminua `LIMITE_SIMILARIDADE`; se estiver respondendo coisas fora do assunto, aumente.
+
+
+---
+## Vídeo explicativo
+
+🎥 [Clique para acessar o vídeo](https://drive.google.com/file/d/1WSvBjEzpgNQgIYqwenvmC5I-626a9fwf/view?usp=sharing)

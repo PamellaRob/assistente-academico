@@ -1,0 +1,146 @@
+/* Estilo do Assistente Acadêmico */
+
+:root, :root[data-tema="escuro"] {
+  --fundo: #0e0f13;
+  --cartao: #16181d;
+  --borda: #262a33;
+  --texto: #e8eaf0;
+  --suave: #8d93a3;
+  --campo: #0e0f13;
+
+  /* "Pílulas" coloridas: fundo escuro tingido + borda + texto vivo */
+  --verde-fundo: #04271f;  --verde-borda: #0b4a3a;  --verde: #2ee6b8;
+  --ambar-fundo: #2a1d06;  --ambar-borda: #5a4010;  --ambar: #f7c948;
+  --azul-fundo:  #1b1d4a;  --azul-borda:  #3a3d9a;  --azul:  #b6bcff;
+  --rosa-fundo:  #3d0f2b;  --rosa-borda:  #7a1f55;  --rosa:  #ffb3dd;
+  --destaque: #6c63ff;
+}
+:root[data-tema="claro"] {
+  --fundo: #f4f5f8;
+  --cartao: #ffffff;
+  --borda: #e1e4ec;
+  --texto: #1b1e27;
+  --suave: #6a7081;
+  --campo: #f8f9fc;
+
+  --verde-fundo: #e4f8f1;  --verde-borda: #a6e6d0;  --verde: #0b7a5a;
+  --ambar-fundo: #fff5da;  --ambar-borda: #f0d589;  --ambar: #8a5d00;
+  --azul-fundo:  #e9eaff;  --azul-borda:  #bcc0f5;  --azul:  #3a3fb0;
+  --rosa-fundo:  #ffe6f3;  --rosa-borda:  #f4b3d6;  --rosa:  #a3205f;
+  --destaque: #5148e8;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  transition: background .2s, color .2s;
+}
+main { max-width: 720px; margin: 0 auto; padding: 28px 16px 64px; }
+
+/* Topo: título + botão de tema */
+header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 22px; }
+h1 { margin: 0; font-size: 1.35rem; letter-spacing: -.01em; }
+.subtitulo { margin: 2px 0 0; color: var(--suave); font-size: .9rem; }
+.btn-tema {
+  flex: none; width: 40px; height: 40px; padding: 0;
+  background: var(--cartao); border: 1px solid var(--borda);
+  border-radius: 12px; font-size: 1.1rem; line-height: 1; cursor: pointer; color: var(--texto);
+}
+.btn-tema:hover { border-color: var(--destaque); }
+.btn-tema { display: grid; place-items: center; }
+
+/* Ícones de linha */
+svg.icone { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2;
+            stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.pilula svg.icone { width: 14px; height: 14px; stroke-width: 2.6; }
+.btn-detalhes { display: inline-flex; align-items: center; gap: 4px; }
+.btn-detalhes svg.icone { width: 16px; height: 16px; }
+.btn-tema svg { width: 20px; height: 20px; display: block; margin: auto; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.cartao {
+  background: var(--cartao);
+  border: 1px solid var(--borda);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 14px;
+}
+
+textarea {
+  width: 100%; min-height: 76px; resize: vertical;
+  padding: 12px 14px;
+  border: 1px solid var(--borda); border-radius: 12px;
+  background: var(--campo); color: var(--texto);
+  font: inherit;
+}
+textarea:focus { outline: 2px solid var(--destaque); outline-offset: 0; border-color: transparent; }
+
+.linha { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
+.contador { margin-left: auto; color: var(--suave); font-size: .8rem; }
+
+button { font: inherit; cursor: pointer; }
+.btn-principal {
+  border: 0; border-radius: 12px; padding: 10px 20px;
+  background: var(--destaque); color: #fff; font-weight: 600;
+}
+.btn-principal:hover { filter: brightness(1.08); }
+.btn-principal:disabled { opacity: .6; cursor: wait; }
+
+/* Pílulas (etiquetas coloridas) */
+.pilula {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 12px; border-radius: 999px; border: 1px solid;
+  font-size: .82rem; font-weight: 500; white-space: nowrap;
+}
+.pilula.verde { background: var(--verde-fundo); border-color: var(--verde-borda); color: var(--verde); }
+.pilula.ambar { background: var(--ambar-fundo); border-color: var(--ambar-borda); color: var(--ambar); }
+.pilula.azul  { background: var(--azul-fundo);  border-color: var(--azul-borda);  color: var(--azul); }
+.pilula.rosa  { background: var(--rosa-fundo);  border-color: var(--rosa-borda);  color: var(--rosa); }
+
+/* Sugestões de pergunta (pílulas clicáveis) */
+.sugestao { background: transparent; color: var(--suave); border-color: var(--borda); }
+.sugestao:hover { color: var(--texto); border-color: var(--destaque); }
+
+/* Resposta */
+.resposta-topo { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+#resposta-texto { margin: 0; white-space: pre-wrap; }
+.fontes { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 14px; }
+
+/* Botão "Ver como foi montada" */
+.btn-detalhes {
+  margin-top: 14px; padding: 0; border: 0; background: none;
+  color: var(--destaque); font-size: .9rem; font-weight: 500;
+}
+.btn-detalhes:hover { text-decoration: underline; }
+.seta {
+  display: inline-block; width: 7px; height: 7px; margin: 0 9px 1px 2px;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor;
+  transform: rotate(-45deg); transition: transform .2s;
+}
+.btn-detalhes[aria-expanded="true"] .seta { transform: rotate(45deg); }
+.btn-detalhes:hover { text-decoration: none; }
+
+#detalhes { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--borda); }
+.passos { list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 8px; }
+.passos li { display: flex; gap: 10px; font-size: .9rem; color: var(--suave); }
+.passos b { color: var(--texto); font-weight: 600; }
+.num {
+  flex: none; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--azul-fundo); border: 1px solid var(--azul-borda); color: var(--azul);
+  display: grid; place-items: center; font-size: .75rem; font-weight: 700;
+}
+.titulo-secao { margin: 0 0 8px; font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--suave); }
+
+.trecho { border: 1px solid var(--borda); border-radius: 12px; padding: 12px; margin-top: 8px; }
+.trecho-topo { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+.trecho-arquivo { color: var(--suave); font-size: .8rem; margin-left: auto; overflow-wrap: anywhere; }
+.trecho p { margin: 0; font-size: .88rem; color: var(--suave); white-space: pre-wrap; max-height: 9.5em; overflow: auto; }
+
+/* Erro e carregando */
+.caixa-erro { margin-bottom: 14px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--rosa-borda); background: var(--rosa-fundo); color: var(--rosa); font-size: .92rem; }
+
+.oculto { display: none !important; }
+@media (max-width: 520px) { .contador { display: none; } }

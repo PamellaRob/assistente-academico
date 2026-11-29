@@ -1,0 +1,121 @@
+{
+  "name": "Assistente Acadêmico - Carga de PDF no banco vetorial",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "carregar-material",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "a1111111-1111-4111-8111-111111111111",
+      "name": "Receber PDF",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [0, 0],
+      "webhookId": "b2222222-2222-4222-8222-222222222222"
+    },
+    {
+      "parameters": {
+        "operation": "pdf",
+        "binaryPropertyName": "arquivo",
+        "options": {}
+      },
+      "id": "a3333333-3333-4333-8333-333333333333",
+      "name": "Extrair texto do PDF",
+      "type": "n8n-nodes-base.extractFromFile",
+      "typeVersion": 1,
+      "position": [240, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Divide o texto do PDF em trechos de ~150 palavras, com 30 palavras de sobreposição.\n// (É a mesma ideia do chunker usado no programa em Go.)\nconst texto = $input.first().json.text || '';\nconst entrada = $('Receber PDF').first();\nconst materia = (entrada.json.body && entrada.json.body.materia) || 'Geral';\nconst arquivo = entrada.binary.arquivo.fileName || 'documento.pdf';\n\nconst palavras = texto.split(/\\s+/).filter(Boolean);\nconst tamanho = 150;\nconst sobreposicao = 30;\nconst saida = [];\n\nfor (let inicio = 0, ordem = 0; inicio < palavras.length; inicio += tamanho - sobreposicao, ordem++) {\n  const trecho = palavras.slice(inicio, inicio + tamanho).join(' ');\n  saida.push({ json: { materia, arquivo, ordem, conteudo: trecho } });\n  if (inicio + tamanho >= palavras.length) break;\n}\n\nreturn saida;"
+      },
+      "id": "a4444444-4444-4444-8444-444444444444",
+      "name": "Dividir em trechos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [480, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://generativelanguage.googleapis.com/v1beta/models/gemini-embedding-001:embedContent",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "x-goog-api-key",
+              "value": "COLE_AQUI_A_SUA_CHAVE_DO_GEMINI"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ model: 'models/gemini-embedding-001', content: { parts: [{ text: $json.conteudo }] }, taskType: 'RETRIEVAL_DOCUMENT', outputDimensionality: 768 }) }}",
+        "options": {}
+      },
+      "id": "a5555555-5555-4555-8555-555555555555",
+      "name": "Gerar embedding (Gemini)",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [720, 0]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://SEU-PROJETO.supabase.co/rest/v1/trechos",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "apikey",
+              "value": "COLE_AQUI_A_CHAVE_SECRET_DO_SUPABASE"
+            },
+            {
+              "name": "Prefer",
+              "value": "return=minimal"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ materia: $('Dividir em trechos').item.json.materia, arquivo: $('Dividir em trechos').item.json.arquivo, ordem: $('Dividir em trechos').item.json.ordem, conteudo: $('Dividir em trechos').item.json.conteudo, embedding: $json.embedding.values }) }}",
+        "options": {}
+      },
+      "id": "a6666666-6666-4666-8666-666666666666",
+      "name": "Guardar no Supabase",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [960, 0]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Resposta final do fluxo: quantos trechos foram guardados.\nconst entrada = $('Dividir em trechos').first().json;\nreturn [{ json: { status: 'ok', materia: entrada.materia, arquivo: entrada.arquivo, trechosGuardados: $input.all().length } }];"
+      },
+      "id": "a7777777-7777-4777-8777-777777777777",
+      "name": "Resumo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [1200, 0]
+    }
+  ],
+  "connections": {
+    "Receber PDF": {
+      "main": [[{ "node": "Extrair texto do PDF", "type": "main", "index": 0 }]]
+    },
+    "Extrair texto do PDF": {
+      "main": [[{ "node": "Dividir em trechos", "type": "main", "index": 0 }]]
+    },
+    "Dividir em trechos": {
+      "main": [[{ "node": "Gerar embedding (Gemini)", "type": "main", "index": 0 }]]
+    },
+    "Gerar embedding (Gemini)": {
+      "main": [[{ "node": "Guardar no Supabase", "type": "main", "index": 0 }]]
+    },
+    "Guardar no Supabase": {
+      "main": [[{ "node": "Resumo", "type": "main", "index": 0 }]]
+    }
+  },
+  "settings": { "executionOrder": "v1" }
+}
